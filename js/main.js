@@ -53,8 +53,8 @@ function initLoader() {
 
 // Countdown Timer
 function initCountdown() {
-    // Set target date to November 30, 2026 (Abertura da Gincana)
-    const targetDate = new Date('2026-11-30T08:00:00').getTime();
+    // Set target date to November 30, 2026 at 10:40 (Abertura da Gincana)
+    const targetDate = new Date('2026-11-30T10:40:00').getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
