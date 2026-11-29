@@ -121,8 +121,9 @@ PRÓXIMOS PASSOS SUGERIDOS (não urgentes):
 3. 💾 Instalar Node.js + wrangler para deploy automático do Worker
    (npm i -g wrangler → wrangler login → wrangler deploy)
 4. 🖼️  Adicionar favicon (aparece 404 no console, só cosmético)
-5. 📢 Avaliar se anúncios devem aparecer no site público (rota já existe,
-   mas o main.js ainda não renderiza essa seção)
+5. ~~📢 Avaliar se anúncios devem aparecer no site público~~ FEITO (29/11):
+   seção "Anúncios" adicionada ao index.html + initAnnouncements() no
+   main.js. Só aparece se houver anúncio ativo no D1 (sem fallback JSON).
 
 
 INFORMAÇÕES TÉCNICAS:

@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initTeamMembers();
     initLoreTimeline();
     initDashboard();
+    initAnnouncements();
     initEasterEggs();
     initMobileMenu();
     initSmoothScroll();
@@ -52,8 +53,8 @@ function initLoader() {
 
 // Countdown Timer
 function initCountdown() {
-    // Set target date to February 22, 2026 (Grand Finale)
-    const targetDate = new Date('2026-02-22T18:00:00').getTime();
+    // Set target date to November 30, 2026 (Abertura da Gincana)
+    const targetDate = new Date('2026-11-30T08:00:00').getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -687,6 +688,44 @@ async function initDashboard() {
                 scheduleContainer.appendChild(eventElement);
             });
         }
+    }
+}
+
+// Announcements (API only - section stays hidden if empty or API is down)
+async function initAnnouncements() {
+    const section = document.getElementById('announcements');
+    const container = document.getElementById('announcements-list');
+    if (!section || !container) return;
+
+    try {
+        const response = await fetch(`${API_BASE}/announcements`);
+        if (!response.ok) return;
+        const data = await response.json();
+        const announcements = (Array.isArray(data) ? data : []).filter(a => a.is_active);
+        if (announcements.length === 0) return;
+
+        announcements.forEach((announcement, index) => {
+            const card = document.createElement('div');
+            card.className = 'glass border border-[#D4AF37]/30 rounded-xl p-6 card-modern';
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+                <div class="flex items-start space-x-4">
+                    <span class="text-3xl animate-float">📢</span>
+                    <div>
+                        <h3 class="font-['Cinzel'] text-lg font-bold text-[#960018] mb-2">${announcement.title}</h3>
+                        <p class="text-gray-700 text-sm leading-relaxed whitespace-pre-line">${announcement.content}</p>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+
+        section.classList.remove('hidden');
+        console.log('Announcements loaded successfully');
+    } catch (error) {
+        console.warn('Announcements unavailable, section stays hidden');
     }
 }
 
