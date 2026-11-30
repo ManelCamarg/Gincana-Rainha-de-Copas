@@ -9,10 +9,38 @@ RESUMO DO PROJETO:
 Sistema de painel admin remoto para o site da Gincana Rainha de Copas 2026.
 Arquitetura: GitHub Pages (frontend) + Cloudflare Worker (API) + Cloudflare D1 (banco de dados)
 
-STATUS GERAL: ✅ PROJETO FUNCIONAL
-- Site público lê dados AO VIVO do banco D1
+STATUS GERAL: ⚠️ QUASE PRONTO - site no ar, Worker com erro 522 (ver seção URGENTE)
+- Site público lê dados AO VIVO do banco D1 (com fallback JSON se API cair)
 - Painel admin com CRUD completo funcionando (criar, editar, excluir)
 - Dashboard com pontuação automática + ajuste manual
+- NOVO (29/11): seção "Anúncios" no site público + countdown p/ 30/11 10:40
+
+================================================================================
+🚨 PENDÊNCIA URGENTE (29/11 noite) - WORKER COM ERRO 522
+================================================================================
+Sintoma: admin não conecta ("falha ao conectar ao servidor"); API pública
+workers.dev trava/retorna 522 de redes externas. Site público segue no ar
+via fallback data/*.json.
+
+Diagnóstico feito:
+- Código do Worker no painel = idêntico ao worker/index.js do repo ✅
+- Worker existe, deploy de 13 dias atrás, binding D1 rainha-de-copas-db OK ✅
+- Preview interno do editor Cloudflare RESPONDE ("Not Found" na raiz = correto)
+- Ou seja: código OK, rota pública workers.dev quebrada → erro 522
+
+O que falta fazer (quando acordar):
+1. No editor do Worker (Edit code), clicar em "Deploy"/"Save and Deploy"
+   (botão canto superior direito) → redeploy limpa o estado quebrado
+2. Se não resolver: Settings → Domains & Routes → confirmar workers.dev ativo
+3. Plano B: criar Worker NOVO (ex: rainha-de-copas-api), colar worker/index.js,
+   binding DB → D1 rainha-de-copas-db, e me passar a URL nova para atualizar
+   API_BASE em js/main.js e apiBaseUrl em js/admin.js
+
+Commits de 29/11 já no GitHub (push feito):
+- 36080c2: anúncios no site público + countdown p/ abertura
+- fa0a79e: countdown ajustado p/ 30/11/2026 10:40
+
+================================================================================
 
 
 LINKS IMPORTANTES:
@@ -102,7 +130,8 @@ O Worker NÃO atualiza sozinho. Sempre que worker/index.js mudar:
 3. Colar worker/index.js inteiro → "Save and Deploy"
 
 ÚLTIMA ATUALIZAÇÃO FEITA: 16/11/2026 (versão com /api/public/, /api/score,
-error handler e whitelist de colunas)
+error handler e whitelist de colunas) — Worker NÃO mudou em 29/11, só o
+frontend (site). Worker precisa apenas de REDEPLOY por causa do erro 522.
 
 
 COMO RODAR SQL NO D1 (manual):
